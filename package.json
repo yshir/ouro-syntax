@@ -25,7 +25,11 @@
         "extensions": [
           ".ouro"
         ],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/ouro-light.svg",
+          "dark": "./icons/ouro-dark.svg"
+        }
       }
     ],
     "grammars": [
