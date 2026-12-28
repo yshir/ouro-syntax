@@ -1,0 +1,39 @@
+{
+  "name": "ouro-syntax",
+  "displayName": "ouro",
+  "description": "Syntax highlighting for the ouro language",
+  "version": "0.0.1",
+  "publisher": "yshir",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yshir/ouro-syntax.git"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ouro",
+        "aliases": [
+          "ouro"
+        ],
+        "extensions": [
+          ".ouro"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ouro",
+        "scopeName": "source.ouro",
+        "path": "./syntaxes/ouro.tmLanguage.json"
+      }
+    ]
+  }
+}

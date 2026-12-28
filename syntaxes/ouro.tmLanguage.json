@@ -1,0 +1,81 @@
+{
+  "name": "ouro",
+  "scopeName": "source.ouro",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#char" },
+    { "include": "#string" },
+    { "include": "#definition" },
+    { "include": "#declaration" },
+    { "include": "#head" },
+    { "include": "#number" },
+    { "include": "#variable" }
+  ],
+  "repository": {
+    "comment": { "name": "comment.line.semicolon.ouro", "match": ";.*$" },
+    "escape": { "name": "constant.character.escape.ouro", "match": "\\\\." },
+    "char": {
+      "name": "string.quoted.single.ouro",
+      "match": "'(?:(\\\\.)|[^'\\\\])'",
+      "captures": { "1": { "name": "constant.character.escape.ouro" } }
+    },
+    "string": {
+      "name": "string.quoted.double.ouro",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "include": "#escape" }]
+    },
+    "definition": {
+      "match": "\\(\\s*(def)\\s+([^\\s()\"';]+)(?:\\s*\\(([^()]*)\\))?",
+      "captures": {
+        "1": { "name": "storage.type.function.ouro" },
+        "2": { "name": "entity.name.function.definition.ouro" },
+        "3": {
+          "patterns": [
+            { "name": "variable.parameter.ouro", "match": "[^\\s()\"';]+" }
+          ]
+        }
+      }
+    },
+    "declaration": {
+      "match": "\\(\\s*(global|var)\\s+([^\\s()\"';]+)",
+      "captures": {
+        "1": { "name": "storage.type.ouro" },
+        "2": { "name": "variable.other.declaration.ouro" }
+      }
+    },
+    "head": {
+      "patterns": [
+        {
+          "match": "\\(\\s*(def|global|var)(?![^\\s()\"';])",
+          "captures": { "1": { "name": "storage.type.ouro" } }
+        },
+        {
+          "match": "\\(\\s*(if|while|do|and|or|set)(?![^\\s()\"';])",
+          "captures": { "1": { "name": "keyword.control.ouro" } }
+        },
+        {
+          "match": "\\(\\s*(<=|>=|==|!=|[-+*/%<>])(?![^\\s()\"';])",
+          "captures": { "1": { "name": "keyword.operator.ouro" } }
+        },
+        {
+          "match": "\\(\\s*(load8|load|store8|store)(?![^\\s()\"';])",
+          "captures": { "1": { "name": "support.function.builtin.ouro" } }
+        },
+        {
+          "match": "\\(\\s*(_[^\\s()\"';]+)",
+          "captures": { "1": { "name": "support.function.c.ouro" } }
+        },
+        {
+          "match": "\\(\\s*([^\\s()\"';]+)",
+          "captures": { "1": { "name": "entity.name.function.call.ouro" } }
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.integer.ouro",
+      "match": "(?<![^\\s()\"';])-?[0-9]+(?![^\\s()\"';])"
+    },
+    "variable": { "name": "variable.other.ouro", "match": "[^\\s()\"';]+" }
+  }
+}
